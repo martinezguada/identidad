@@ -13,7 +13,7 @@ let playButton = { x: 735, y: 505, w: 130, h: 48 };
 const SQUARE_SIZE = 65;
 
 const squareData = [
-  { color: [255, 190, 70], freq: 110, type: "sine" },
+  { color: [255, 190, 70], freq: 293.66, type: "triangle" },
   { color: [90, 180, 220], freq: 164.81, type: "triangle" },
   { color: [190, 110, 220], freq: 220, type: "sine" },
   { color: [110, 200, 140], freq: 261.63, type: "triangle" }
