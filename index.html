@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IDENTIDAD — una exploración visual y sonora interactiva.">
+  <title>IDENTIDAD — Proyecto interactivo</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- p5.js y p5.sound: el sketch se ejecuta dentro de esta página -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="IDENTIDAD, inicio">IDENTIDAD<span>®</span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="nav-tab active" type="button" data-tab="project">PROYECTO</button>
+      <button class="nav-tab" type="button" data-tab="demo">DEMO <span aria-hidden="true">↗</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="project" class="page-section active">
+      <div class="hero">
+        <p class="eyebrow">EXPERIMENTACIÓN INTERACTIVA / 2026</p>
+        <h1>IDENTIDAD</h1>
+        <p class="hero-subtitle">Una exploración visual y sonora.</p>
+        <div class="hero-image" role="img" aria-label="Patrón geométrico de damero en tonos verdes">
+          <div class="checker-art"></div>
+        </div>
+        <p class="image-caption">SISTEMA VISUAL / PATRÓN MODULAR</p>
+      </div>
+
+      <div class="project-grid">
+        <div class="section-index">01 / CONCEPTO</div>
+        <div class="project-copy">
+          <h2>Construir una atmósfera a partir de combinaciones.</h2>
+          <p>
+            IDENTIDAD es una experiencia interactiva que propone explorar la relación
+            entre forma, color y sonido. A través de un conjunto de módulos visuales,
+            cada participante puede seleccionar y combinar elementos para construir
+            una composición sonora propia.
+          </p>
+          <p>
+            Cada cuadrado activa una frecuencia diferente. Al reunirlos en el área de
+            composición, los sonidos comienzan a superponerse y generan una atmósfera
+            que cambia según las decisiones de quien interactúa.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-grid details">
+        <div class="section-index">02 / INTERACCIÓN</div>
+        <div class="project-copy">
+          <div class="detail-row">
+            <span>01</span>
+            <p>Arrastrar los módulos visuales hacia el área de composición.</p>
+          </div>
+          <div class="detail-row">
+            <span>02</span>
+            <p>Combinar diferentes módulos para seleccionar las frecuencias.</p>
+          </div>
+          <div class="detail-row">
+            <span>03</span>
+            <p>Reproducir, sumar o quitar elementos para transformar la atmósfera sonora.</p>
+          </div>
+          <button class="text-link" type="button" data-open-demo>EXPLORAR DEMO <span>↗</span></button>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>IDENTIDAD / PROYECTO INTERACTIVO</span>
+        <span>REALIZADO CON p5.js + p5.sound</span>
+      </footer>
+    </section>
+
+    <section id="demo" class="page-section demo-section">
+      <div class="demo-heading">
+        <div>
+          <p class="eyebrow">EXPERIENCIA INTERACTIVA / 01</p>
+          <h1>DEMO</h1>
+        </div>
+        <p class="demo-intro">Arrastrá los cuadrados hacia el área roja. Presioná PLAY para escuchar la combinación.</p>
+      </div>
+
+      <div class="sketch-frame">
+        <div class="sketch-topline">
+          <span>IDENTIDAD / SOUND COMPOSITION</span>
+          <span>p5.js</span>
+        </div>
+        <div id="sketch-container" aria-label="Composición sonora interactiva"></div>
+        <p class="sketch-note">El sonido se activa después de presionar PLAY. Se recomienda utilizar auriculares.</p>
+      </div>
+
+      <div class="demo-instructions">
+        <div><span>01</span><p>Arrastrá uno o más cuadrados al área roja.</p></div>
+        <div><span>02</span><p>Presioná PLAY para iniciar la composición.</p></div>
+        <div><span>03</span><p>Agregá o quitá cuadrados mientras suena para modificarla.</p></div>
+      </div>
+
+      <footer class="site-footer">
+        <span>IDENTIDAD / PROYECTO INTERACTIVO</span>
+        <button class="back-link" type="button" data-tab="project">VOLVER AL PROYECTO ↑</button>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll("[data-tab]");
+    const sections = document.querySelectorAll(".page-section");
+
+    function openTab(name) {
+      sections.forEach(section => section.classList.toggle("active", section.id === name));
+      document.querySelectorAll(".nav-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.tab === name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabs.forEach(tab => tab.addEventListener("click", () => openTab(tab.dataset.tab)));
+    document.querySelectorAll("[data-open-demo]").forEach(button => {
+      button.addEventListener("click", () => openTab("demo"));
+    });
+  </script>
+  <script src="sketch.js"></script>
+</body>
+</html>
