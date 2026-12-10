@@ -158,3 +158,10 @@ h1 {
   .sketch-frame { width: 100%; padding: 8px; }
   .sketch-topline { font-size: 8px; }
 }
+.site-logo {
+  display: block;
+  width: 130px;
+  height: auto;
+  max-height: 55px;
+  object-fit: contain;
+}
